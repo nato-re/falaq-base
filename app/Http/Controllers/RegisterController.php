@@ -18,12 +18,14 @@ class RegisterController extends Controller
             'name' => 'required|string|min:3|max:255',
             'email' => 'required|string|min:3|max:255|unique:users,email',
             'password' => 'required|string|min:3|max:255',
+            'github_username' => ['nullable', 'string', 'max:39', 'regex:/^[A-Za-z0-9-]+$/'],
         ]);
         $senhaCriptografada = Hash::make($request->password);
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => $senhaCriptografada
+            'password' => $senhaCriptografada,
+            'github_username' => $request->github_username,
         ]);
         Auth::login($user);
 

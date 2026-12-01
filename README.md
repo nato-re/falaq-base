@@ -1,13 +1,18 @@
-# FalaQ - Projeto Laravel base para a 3ª Etapa
+# FalaQ - Projeto Laravel (Sprints 01 a 08)
 
-Rode os comandos a baixo no terminal na sua pasta de documentos para clonar e configurar o repositório
+## Como rodar (Windows)
+1. Instale o Laragon Full: https://laragon.org/download/
+2. Abra o Laragon > clique com o botao direito > **Terminal**.
+3. Entre na pasta do projeto e execute: `instalar-e-rodar.bat`
+
+O script instala as dependencias, compila o visual, cria o banco SQLite com dados de teste e abre o site.
+Login de teste: `nato-re` / `12341234`.
+
+## Manual (opcional)
 ```sh
-#git clone https://github.com/nato-re/falaq-base.git
-#cd falaq-base
 composer install
 npm install
 npm run build
-cp .env.example .env
-php artisan key:generate
 php artisan migrate:fresh --seed
+php artisan serve
 ```

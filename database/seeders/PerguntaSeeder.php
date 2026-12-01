@@ -17,7 +17,11 @@ class PerguntaSeeder extends Seeder
             'name' => 'nato-re',
             'email' => 'nato-re@gmail.com',
             'password' => Hash::make('12341234'),
+            'github_username' => 'nato-re',
         ]);
+
+        // o usuário seed passa a ser o organizador dos eventos criados pelo EventoSeeder
+        Evento::whereNull('user_id')->update(['user_id' => $user->id]);
 
         $eventoPrincipal = Evento::create([
             'titulo'      => 'Palestra Principal: O Futuro da Computação em Nuvem',
@@ -33,6 +37,8 @@ class PerguntaSeeder extends Seeder
         for ($i = 1; $i <= 5000; $i++) {
             $perguntas[] = [
                 'evento_id'  => 1,
+                'user_id'    => $user->id,
+                'is_public'  => true,
                 'texto'      => "Pergunta de teste #{$i}: Como a arquitetura lida com alta demanda de acessos simultâneos?",
                 'status'     => 'pendente',
                 'created_at' => $agora->copy()->subSeconds(5000 - $i),
@@ -51,6 +57,8 @@ class PerguntaSeeder extends Seeder
                 'evento_id'  => 2,
                 'texto'      => "Pergunta do workshop #{$j}: O que é o Service Container?",
                 'status'     => 'aprovado',
+                'user_id'    => $user->id,
+                'is_public'  => true,
             ]);
         }
     }

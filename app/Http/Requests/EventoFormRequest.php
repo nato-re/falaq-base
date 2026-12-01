@@ -7,27 +7,28 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class EventoFormRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
         return [
-            'titulo' => 'string|required', 
-            'descricao' => 'string', 
-            'data_evento' => 'date',
-            'user_id' => ''
-            
+            'titulo'      => 'required|string|max:255',
+            'descricao'   => 'nullable|string',
+            'data_evento' => 'nullable|date',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'titulo.required' => 'O título do evento é obrigatório.',
+            'data_evento.date' => 'Informe uma data válida.',
         ];
     }
 }
