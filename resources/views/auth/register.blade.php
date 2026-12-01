@@ -25,6 +25,12 @@
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
         @enderror
 
+        <label for="github_username">Usuário do GitHub (opcional)</label>
+        <input type="text" name="github_username" value="{{ old('github_username') }}" class="w-full mt-1 p-2 border rounded @error('github_username') border-red-500 @enderror">
+        @error('github_username')
+            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+        @enderror
+
 
         <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Criar</button>
 
